@@ -1,7 +1,7 @@
 <div id="menna-date-app"><style>
 #menna-date-app{--bg:#fff8fb;--card:#fff;--text:#241d22;--muted:#766a72;--line:#eadde3;--pink:#e96b9a;--pink-dark:#c74f7d;--soft:#fdebf2;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;color:var(--text);max-width:560px;margin:0 auto;padding:24px 16px 48px}
 #menna-date-app *{box-sizing:border-box}
-#menna-date-app input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#menna-date-app button{font:inherit}
 #menna-date-app .hero{text-align:center;padding:10px 0 22px}
 #menna-date-app .heart{font-size:44px;line-height:1}
 #menna-date-app .eyebrow{color:var(--pink-dark);font-weight:800;font-size:12px;letter-spacing:.09em;text-transform:uppercase;margin-top:10px}
@@ -9,304 +9,280 @@
 #menna-date-app .sub{color:var(--muted);line-height:1.5;margin:0}
 #menna-date-app .card{background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 14px 40px rgba(50,25,40,.06)}
 #menna-date-app .screen{display:none}
-#md-step-name:checked ~ .card .name-screen,
-#md-step-date:checked ~ .card .date-screen,
-#md-step-time:checked ~ .card .time-screen,
-#md-step-confirm:checked ~ .card .confirm-screen,
-#md-step-done:checked ~ .card .done-screen{display:block}
+#menna-date-app .screen.active{display:block}
 #menna-date-app h2{font-size:22px;margin:0 0 8px}
 #menna-date-app .small{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.5}
-#menna-date-app .choice,#menna-date-app .continue,#menna-date-app .back,#menna-date-app .time-choice{font:inherit;display:block;text-decoration:none;cursor:pointer}
-#menna-date-app .choice{width:100%;border:1px solid var(--line);background:#fff;border-radius:16px;padding:16px;text-align:left;font-weight:800;color:var(--text)}
-#menna-date-app .choice:hover{border-color:var(--pink);background:#fff9fb}
-#menna-date-app .continue{border:0;background:var(--pink);color:#fff;border-radius:16px;padding:16px;font-weight:900;text-align:center;margin-top:16px;width:100%}
+#menna-date-app .name-input{width:100%;border:1px solid var(--line);border-radius:16px;padding:16px;font:inherit;color:var(--text);background:#fff}
+#menna-date-app .name-input:focus{outline:2px solid var(--pink);border-color:var(--pink)}
+#menna-date-app .continue{display:block;width:100%;border:0;background:var(--pink);color:#fff;border-radius:16px;padding:16px;font-weight:900;text-align:center;margin-top:16px;cursor:pointer}
 #menna-date-app .continue:hover{background:var(--pink-dark)}
-#menna-date-app .back{border:0;background:none;color:var(--muted);padding:6px 0 14px}
+#menna-date-app .continue[disabled]{opacity:.6;cursor:wait}
+#menna-date-app .back{border:0;background:none;color:var(--muted);padding:6px 0 14px;cursor:pointer}
 #menna-date-app .calendar-head{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;margin:8px 0 12px}
 #menna-date-app .month-title{font-weight:800;font-size:18px}
-#menna-date-app .month-arrow{width:40px;height:40px;border:1px solid var(--line);background:#f7f2f4;border-radius:12px;font-size:24px;line-height:1;color:#aaa;display:flex;align-items:center;justify-content:center}
+#menna-date-app .month-arrow{width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:24px;line-height:1;color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+#menna-date-app .month-arrow[disabled]{background:#f7f2f4;color:#ccc;cursor:default}
 #menna-date-app .weekdays,#menna-date-app .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 #menna-date-app .weekdays{text-align:center;color:var(--muted);font-size:11px;font-weight:800;padding-bottom:6px}
-#menna-date-app .day{min-width:0;aspect-ratio:1;border:1px solid transparent;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:650;color:#aaa;font-size:14px;position:relative;padding:0;text-decoration:none}
+#menna-date-app .day{min-width:0;aspect-ratio:1;border:1px solid transparent;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:650;color:#aaa;font-size:14px;position:relative;padding:0}
 #menna-date-app .day.empty{background:transparent;border:0}
 #menna-date-app .day.available{color:var(--text);border-color:#efbfd1;background:#fff9fb;cursor:pointer}
 #menna-date-app .day.available:hover{border-color:var(--pink);background:var(--soft)}
 #menna-date-app .day.available::after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--pink)}
+#menna-date-app .day.selected{outline:3px solid var(--pink);background:var(--pink);color:#fff;border-color:var(--pink)}
+#menna-date-app .day.selected::after{background:#fff}
 #menna-date-app .time-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
-#menna-date-app .time-choice{border:1px solid var(--line);background:#fff;border-radius:16px;padding:15px;font-weight:800;color:var(--text);text-align:center}
+#menna-date-app .time-choice{border:1px solid var(--line);background:#fff;border-radius:16px;padding:15px;font-weight:800;color:var(--text);text-align:center;cursor:pointer}
 #menna-date-app .time-choice:hover{border-color:var(--pink);background:var(--soft)}
+#menna-date-app .time-choice.selected{border:2px solid var(--pink);background:var(--soft);box-shadow:0 0 0 2px rgba(233,107,154,.08)}
+#menna-date-app .time-choice[disabled]{opacity:.45;cursor:not-allowed}
 #menna-date-app .date-picked{margin-top:18px;padding:14px 16px;border-radius:16px;background:var(--soft);font-size:14px}
-#menna-date-app .time-date-group{display:none}
-#menna-date-app .confirm-summary{display:none}
-#menna-date-app .summary-default{display:block}
 #menna-date-app .selected-summary{background:var(--soft);border-radius:18px;padding:16px;margin:18px 0}
 #menna-date-app .row{display:flex;justify-content:space-between;gap:15px;padding:7px 0}
 #menna-date-app .row span{color:var(--muted)}
 #menna-date-app .pay{display:block;width:100%;border:0;border-radius:16px;padding:16px;background:var(--pink);color:#fff;font-weight:900;font-size:16px;text-decoration:none;text-align:center}
 #menna-date-app .pay:hover{background:var(--pink-dark)}
-#menna-date-app .notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
-#menna-date-app .tikkie-notice{margin-top:14px;background:var(--soft);border:1px solid #efbfd1;border-radius:14px;padding:13px 14px;font-size:12px;line-height:1.55;color:var(--text);word-break:break-word}
-#menna-date-app .tikkie-notice a{color:var(--pink-dark);font-weight:700}
-#menna-date-app .tiny-note{font-size:12px;color:var(--muted);margin-top:10px}
-
-/* Name selection feedback */
-#menna-date-app .choice.selected-name{border:2px solid var(--pink);background:var(--soft)}
-
-/* Calendar selection */
-#date-05:checked ~ .card .d05,#date-06:checked ~ .card .d06,#date-07:checked ~ .card .d07,#date-08:checked ~ .card .d08,#date-09:checked ~ .card .d09,#date-10:checked ~ .card .d10,#date-11:checked ~ .card .d11,#date-12:checked ~ .card .d12,#date-13:checked ~ .card .d13,#date-14:checked ~ .card .d14,#date-15:checked ~ .card .d15{outline:3px solid var(--pink);background:var(--pink);color:#fff;border-color:var(--pink)}
-#date-05:checked ~ .card .d05::after,#date-06:checked ~ .card .d06::after,#date-07:checked ~ .card .d07::after,#date-08:checked ~ .card .d08::after,#date-09:checked ~ .card .d09::after,#date-10:checked ~ .card .d10::after,#date-11:checked ~ .card .d11::after,#date-12:checked ~ .card .d12::after,#date-13:checked ~ .card .d13::after,#date-14:checked ~ .card .d14::after,#date-15:checked ~ .card .d15::after{background:#fff}
-#menna-date-app .sel-date{display:none}
-#date-05:checked ~ .card #sel05,#date-06:checked ~ .card #sel06,#date-07:checked ~ .card #sel07,#date-08:checked ~ .card #sel08,#date-09:checked ~ .card #sel09,#date-10:checked ~ .card #sel10,#date-11:checked ~ .card #sel11,#date-12:checked ~ .card #sel12,#date-13:checked ~ .card #sel13,#date-14:checked ~ .card #sel14,#date-15:checked ~ .card #sel15{display:block}
-#date-05:checked ~ .card .date-name-default,#date-06:checked ~ .card .date-name-default,#date-07:checked ~ .card .date-name-default,#date-08:checked ~ .card .date-name-default,#date-09:checked ~ .card .date-name-default,#date-10:checked ~ .card .date-name-default,#date-11:checked ~ .card .date-name-default,#date-12:checked ~ .card .date-name-default,#date-13:checked ~ .card .date-name-default,#date-14:checked ~ .card .date-name-default,#date-15:checked ~ .card .date-name-default{display:none}
-
-/* Time options for chosen date */
-#date-05:checked ~ .card .time-date-05,#date-06:checked ~ .card .time-date-06,#date-07:checked ~ .card .time-date-07,#date-08:checked ~ .card .time-date-08,#date-09:checked ~ .card .time-date-09,#date-10:checked ~ .card .time-date-10,#date-11:checked ~ .card .time-date-11,#date-12:checked ~ .card .time-date-12,#date-13:checked ~ .card .time-date-13,#date-14:checked ~ .card .time-date-14,#date-15:checked ~ .card .time-date-15{display:block}
-
-/* Visual pressed state for each time. */
-#chosen-05-18:checked ~ .card label[for="chosen-05-18"],#chosen-05-19:checked ~ .card label[for="chosen-05-19"],#chosen-05-20:checked ~ .card label[for="chosen-05-20"],#chosen-05-21:checked ~ .card label[for="chosen-05-21"],#chosen-06-18:checked ~ .card label[for="chosen-06-18"],#chosen-06-19:checked ~ .card label[for="chosen-06-19"],#chosen-06-20:checked ~ .card label[for="chosen-06-20"],#chosen-06-21:checked ~ .card label[for="chosen-06-21"],#chosen-07-18:checked ~ .card label[for="chosen-07-18"],#chosen-07-19:checked ~ .card label[for="chosen-07-19"],#chosen-07-20:checked ~ .card label[for="chosen-07-20"],#chosen-07-21:checked ~ .card label[for="chosen-07-21"],#chosen-08-18:checked ~ .card label[for="chosen-08-18"],#chosen-08-19:checked ~ .card label[for="chosen-08-19"],#chosen-08-20:checked ~ .card label[for="chosen-08-20"],#chosen-08-21:checked ~ .card label[for="chosen-08-21"],#chosen-09-18:checked ~ .card label[for="chosen-09-18"],#chosen-09-19:checked ~ .card label[for="chosen-09-19"],#chosen-09-20:checked ~ .card label[for="chosen-09-20"],#chosen-09-21:checked ~ .card label[for="chosen-09-21"],#chosen-10-18:checked ~ .card label[for="chosen-10-18"],#chosen-10-19:checked ~ .card label[for="chosen-10-19"],#chosen-10-20:checked ~ .card label[for="chosen-10-20"],#chosen-10-21:checked ~ .card label[for="chosen-10-21"],#chosen-11-18:checked ~ .card label[for="chosen-11-18"],#chosen-11-19:checked ~ .card label[for="chosen-11-19"],#chosen-11-20:checked ~ .card label[for="chosen-11-20"],#chosen-11-21:checked ~ .card label[for="chosen-11-21"],#chosen-12-18:checked ~ .card label[for="chosen-12-18"],#chosen-12-19:checked ~ .card label[for="chosen-12-19"],#chosen-12-20:checked ~ .card label[for="chosen-12-20"],#chosen-12-21:checked ~ .card label[for="chosen-12-21"],#chosen-13-18:checked ~ .card label[for="chosen-13-18"],#chosen-13-19:checked ~ .card label[for="chosen-13-19"],#chosen-13-20:checked ~ .card label[for="chosen-13-20"],#chosen-13-21:checked ~ .card label[for="chosen-13-21"],#chosen-14-18:checked ~ .card label[for="chosen-14-18"],#chosen-14-19:checked ~ .card label[for="chosen-14-19"],#chosen-14-20:checked ~ .card label[for="chosen-14-20"],#chosen-14-21:checked ~ .card label[for="chosen-14-21"],#chosen-15-18:checked ~ .card label[for="chosen-15-18"],#chosen-15-19:checked ~ .card label[for="chosen-15-19"],#chosen-15-20:checked ~ .card label[for="chosen-15-20"],#chosen-15-21:checked ~ .card label[for="chosen-15-21"]{border:2px solid var(--pink);background:var(--soft);box-shadow:0 0 0 2px rgba(233,107,154,.08)}
-
-/* Only allow progression when a choice exists. */
-#menna-date-app .date-next,#menna-date-app .time-next{display:none}
-#date-05:checked ~ .card .date-next,#date-06:checked ~ .card .date-next,#date-07:checked ~ .card .date-next,#date-08:checked ~ .card .date-next,#date-09:checked ~ .card .date-next,#date-10:checked ~ .card .date-next,#date-11:checked ~ .card .date-next,#date-12:checked ~ .card .date-next,#date-13:checked ~ .card .date-next,#date-14:checked ~ .card .date-next,#date-15:checked ~ .card .date-next{display:block}
-#chosen-05-18:checked ~ .card .time-next,#chosen-05-19:checked ~ .card .time-next,#chosen-05-20:checked ~ .card .time-next,#chosen-05-21:checked ~ .card .time-next,#chosen-06-18:checked ~ .card .time-next,#chosen-06-19:checked ~ .card .time-next,#chosen-06-20:checked ~ .card .time-next,#chosen-06-21:checked ~ .card .time-next,#chosen-07-18:checked ~ .card .time-next,#chosen-07-19:checked ~ .card .time-next,#chosen-07-20:checked ~ .card .time-next,#chosen-07-21:checked ~ .card .time-next,#chosen-08-18:checked ~ .card .time-next,#chosen-08-19:checked ~ .card .time-next,#chosen-08-20:checked ~ .card .time-next,#chosen-08-21:checked ~ .card .time-next,#chosen-09-18:checked ~ .card .time-next,#chosen-09-19:checked ~ .card .time-next,#chosen-09-20:checked ~ .card .time-next,#chosen-09-21:checked ~ .card .time-next,#chosen-10-18:checked ~ .card .time-next,#chosen-10-19:checked ~ .card .time-next,#chosen-10-20:checked ~ .card .time-next,#chosen-10-21:checked ~ .card .time-next,#chosen-11-18:checked ~ .card .time-next,#chosen-11-19:checked ~ .card .time-next,#chosen-11-20:checked ~ .card .time-next,#chosen-11-21:checked ~ .card .time-next,#chosen-12-18:checked ~ .card .time-next,#chosen-12-19:checked ~ .card .time-next,#chosen-12-20:checked ~ .card .time-next,#chosen-12-21:checked ~ .card .time-next,#chosen-13-18:checked ~ .card .time-next,#chosen-13-19:checked ~ .card .time-next,#chosen-13-20:checked ~ .card .time-next,#chosen-13-21:checked ~ .card .time-next,#chosen-14-18:checked ~ .card .time-next,#chosen-14-19:checked ~ .card .time-next,#chosen-14-20:checked ~ .card .time-next,#chosen-14-21:checked ~ .card .time-next,#chosen-15-18:checked ~ .card .time-next,#chosen-15-19:checked ~ .card .time-next,#chosen-15-20:checked ~ .card .time-next,#chosen-15-21:checked ~ .card .time-next{display:block}
-
-/* Confirmation */
-#chosen-05-18:checked ~ .card .summary-05-18,#chosen-05-19:checked ~ .card .summary-05-19,#chosen-05-20:checked ~ .card .summary-05-20,#chosen-05-21:checked ~ .card .summary-05-21,#chosen-06-18:checked ~ .card .summary-06-18,#chosen-06-19:checked ~ .card .summary-06-19,#chosen-06-20:checked ~ .card .summary-06-20,#chosen-06-21:checked ~ .card .summary-06-21,#chosen-07-18:checked ~ .card .summary-07-18,#chosen-07-19:checked ~ .card .summary-07-19,#chosen-07-20:checked ~ .card .summary-07-20,#chosen-07-21:checked ~ .card .summary-07-21,#chosen-08-18:checked ~ .card .summary-08-18,#chosen-08-19:checked ~ .card .summary-08-19,#chosen-08-20:checked ~ .card .summary-08-20,#chosen-08-21:checked ~ .card .summary-08-21,#chosen-09-18:checked ~ .card .summary-09-18,#chosen-09-19:checked ~ .card .summary-09-19,#chosen-09-20:checked ~ .card .summary-09-20,#chosen-09-21:checked ~ .card .summary-09-21,#chosen-10-18:checked ~ .card .summary-10-18,#chosen-10-19:checked ~ .card .summary-10-19,#chosen-10-20:checked ~ .card .summary-10-20,#chosen-10-21:checked ~ .card .summary-10-21,#chosen-11-18:checked ~ .card .summary-11-18,#chosen-11-19:checked ~ .card .summary-11-19,#chosen-11-20:checked ~ .card .summary-11-20,#chosen-11-21:checked ~ .card .summary-11-21,#chosen-12-18:checked ~ .card .summary-12-18,#chosen-12-19:checked ~ .card .summary-12-19,#chosen-12-20:checked ~ .card .summary-12-20,#chosen-12-21:checked ~ .card .summary-12-21,#chosen-13-18:checked ~ .card .summary-13-18,#chosen-13-19:checked ~ .card .summary-13-19,#chosen-13-20:checked ~ .card .summary-13-20,#chosen-13-21:checked ~ .card .summary-13-21,#chosen-14-18:checked ~ .card .summary-14-18,#chosen-14-19:checked ~ .card .summary-14-19,#chosen-14-20:checked ~ .card .summary-14-20,#chosen-14-21:checked ~ .card .summary-14-21,#chosen-15-18:checked ~ .card .summary-15-18,#chosen-15-19:checked ~ .card .summary-15-19,#chosen-15-20:checked ~ .card .summary-15-20,#chosen-15-21:checked ~ .card .summary-15-21{display:block}
-#menna-date-app .summary-default{display:block}
-#chosen-05-18:checked ~ .card .summary-default,#chosen-05-19:checked ~ .card .summary-default,#chosen-05-20:checked ~ .card .summary-default,#chosen-05-21:checked ~ .card .summary-default,#chosen-06-18:checked ~ .card .summary-default,#chosen-06-19:checked ~ .card .summary-default,#chosen-06-20:checked ~ .card .summary-default,#chosen-06-21:checked ~ .card .summary-default,#chosen-07-18:checked ~ .card .summary-default,#chosen-07-19:checked ~ .card .summary-default,#chosen-07-20:checked ~ .card .summary-default,#chosen-07-21:checked ~ .card .summary-default,#chosen-08-18:checked ~ .card .summary-default,#chosen-08-19:checked ~ .card .summary-default,#chosen-08-20:checked ~ .card .summary-default,#chosen-08-21:checked ~ .card .summary-default,#chosen-09-18:checked ~ .card .summary-default,#chosen-09-19:checked ~ .card .summary-default,#chosen-09-20:checked ~ .card .summary-default,#chosen-09-21:checked ~ .card .summary-default,#chosen-10-18:checked ~ .card .summary-default,#chosen-10-19:checked ~ .card .summary-default,#chosen-10-20:checked ~ .card .summary-default,#chosen-10-21:checked ~ .card .summary-default,#chosen-11-18:checked ~ .card .summary-default,#chosen-11-19:checked ~ .card .summary-default,#chosen-11-20:checked ~ .card .summary-default,#chosen-11-21:checked ~ .card .summary-default,#chosen-12-18:checked ~ .card .summary-default,#chosen-12-19:checked ~ .card .summary-default,#chosen-12-20:checked ~ .card .summary-default,#chosen-12-21:checked ~ .card .summary-default,#chosen-13-18:checked ~ .card .summary-default,#chosen-13-19:checked ~ .card .summary-default,#chosen-13-20:checked ~ .card .summary-default,#chosen-13-21:checked ~ .card .summary-default,#chosen-14-18:checked ~ .card .summary-default,#chosen-14-19:checked ~ .card .summary-default,#chosen-14-20:checked ~ .card .summary-default,#chosen-14-21:checked ~ .card .summary-default,#chosen-15-18:checked ~ .card .summary-default,#chosen-15-19:checked ~ .card .summary-default,#chosen-15-20:checked ~ .card .summary-default,#chosen-15-21:checked ~ .card .summary-default{display:none}
-@media(max-width:390px){#menna-date-app{padding-left:12px;padding-right:12px}.weekdays,#menna-date-app .calendar{gap:4px}.day{font-size:13px}}
+#menna-date-app .error{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff1f1;border:1px solid #f3c2c2;color:#9b2c2c;font-size:13px;line-height:1.5}
+#menna-date-app .error.show{display:block}
+#menna-date-app .hidden{display:none}
+@media(max-width:390px){#menna-date-app{padding-left:12px;padding-right:12px}#menna-date-app .weekdays,#menna-date-app .calendar{gap:4px}#menna-date-app .day{font-size:13px}}
 </style>
+
 <div class="hero"><div class="heart">💌</div><div class="eyebrow">You have an invitation</div><h1>A Date with Menna</h1><p class="sub">Pick a time and make it official.</p></div>
 
-<!-- Navigation states -->
-<input class="step" type="radio" name="md-step" id="md-step-name" checked>
-<input class="step" type="radio" name="md-step" id="md-step-date">
-<input class="step" type="radio" name="md-step" id="md-step-time">
-<input class="step" type="radio" name="md-step" id="md-step-confirm">
-<input class="step" type="radio" name="md-step" id="md-step-done">
-
-<!-- Selected date -->
-<input type="radio" name="md-date" id="date-none" checked>
-<input type="radio" name="md-date" id="date-05">
-<input type="radio" name="md-date" id="date-06">
-<input type="radio" name="md-date" id="date-07">
-<input type="radio" name="md-date" id="date-08">
-<input type="radio" name="md-date" id="date-09">
-<input type="radio" name="md-date" id="date-10">
-<input type="radio" name="md-date" id="date-11">
-<input type="radio" name="md-date" id="date-12">
-<input type="radio" name="md-date" id="date-13">
-<input type="radio" name="md-date" id="date-14">
-<input type="radio" name="md-date" id="date-15">
-
-<!-- Time choices. These MUST come before the card so CSS can react to :checked. -->
-<input class="route-radio" type="radio" name="chosen" id="chosen-05-18"><input class="route-radio" type="radio" name="chosen" id="chosen-05-19"><input class="route-radio" type="radio" name="chosen" id="chosen-05-20"><input class="route-radio" type="radio" name="chosen" id="chosen-05-21">
-<input class="route-radio" type="radio" name="chosen" id="chosen-06-18"><input class="route-radio" type="radio" name="chosen" id="chosen-06-19"><input class="route-radio" type="radio" name="chosen" id="chosen-06-20"><input class="route-radio" type="radio" name="chosen" id="chosen-06-21">
-<input class="route-radio" type="radio" name="chosen" id="chosen-07-18"><input class="route-radio" type="radio" name="chosen" id="chosen-07-19"><input class="route-radio" type="radio" name="chosen" id="chosen-07-20"><input class="route-radio" type="radio" name="chosen" id="chosen-07-21">
-<input class="route-radio" type="radio" name="chosen" id="chosen-08-18"><input class="route-radio" type="radio" name="chosen" id="chosen-08-19"><input class="route-radio" type="radio" name="chosen" id="chosen-08-20"><input class="route-radio" type="radio" name="chosen" id="chosen-08-21">
-<input class="route-radio" type="radio" name="chosen" id="chosen-09-18"><input class="route-radio" type="radio" name="chosen" id="chosen-09-19"><input class="route-radio" type="radio" name="chosen" id="chosen-09-20"><input class="route-radio" type="radio" name="chosen" id="chosen-09-21">
-<input class="route-radio" type="radio" name="chosen" id="chosen-10-18"><input class="route-radio" type="radio" name="chosen" id="chosen-10-19"><input class="route-radio" type="radio" name="chosen" id="chosen-10-20"><input class="route-radio" type="radio" name="chosen" id="chosen-10-21">
-<input class="route-radio" type="radio" name="chosen" id="chosen-11-18"><input class="route-radio" type="radio" name="chosen" id="chosen-11-19"><input class="route-radio" type="radio" name="chosen" id="chosen-11-20"><input class="route-radio" type="radio" name="chosen" id="chosen-11-21">
-<input class="route-radio" type="radio" name="chosen" id="chosen-12-18"><input class="route-radio" type="radio" name="chosen" id="chosen-12-19"><input class="route-radio" type="radio" name="chosen" id="chosen-12-20"><input class="route-radio" type="radio" name="chosen" id="chosen-12-21">
-<input class="route-radio" type="radio" name="chosen" id="chosen-13-18"><input class="route-radio" type="radio" name="chosen" id="chosen-13-19"><input class="route-radio" type="radio" name="chosen" id="chosen-13-20"><input class="route-radio" type="radio" name="chosen" id="chosen-13-21">
-<input class="route-radio" type="radio" name="chosen" id="chosen-14-18"><input class="route-radio" type="radio" name="chosen" id="chosen-14-19"><input class="route-radio" type="radio" name="chosen" id="chosen-14-20"><input class="route-radio" type="radio" name="chosen" id="chosen-14-21">
-<input class="route-radio" type="radio" name="chosen" id="chosen-15-18"><input class="route-radio" type="radio" name="chosen" id="chosen-15-19"><input class="route-radio" type="radio" name="chosen" id="chosen-15-20"><input class="route-radio" type="radio" name="chosen" id="chosen-15-21">
-
 <div class="card">
-<section class="screen name-screen">
+
+<section class="screen name-screen active" data-screen="name">
 <h2>What's your name?</h2><p class="small">Enter your name below.</p>
-<input id="guest-name" type="text" placeholder="Your name" autocomplete="name"
-  style="position:static;opacity:1;width:100%;height:auto;pointer-events:auto;border:1px solid var(--line);border-radius:16px;padding:16px;font:inherit;color:var(--text);background:#fff;">
-<button type="button" id="name-next" class="continue">Continue →</button>
+<input id="md-name" class="name-input" type="text" placeholder="Your name" autocomplete="name">
+<button type="button" id="md-name-next" class="continue">Continue →</button>
 </section>
 
-<section class="screen date-screen">
-<label for="md-step-name" class="back">← Back</label>
-<div class="calendar-head"><span class="month-arrow" aria-hidden="true">‹</span><div class="month-title">November 2026</div><span class="month-arrow" aria-hidden="true">›</span></div>
+<section class="screen date-screen" data-screen="date">
+<button type="button" class="back" data-go="name">← Back</button>
+<div id="md-calendar-wrap">
+<div class="calendar-head"><button type="button" class="month-arrow" id="md-prev" aria-label="Previous month">‹</button><div class="month-title" id="md-month-title"></div><button type="button" class="month-arrow" id="md-next" aria-label="Next month">›</button></div>
 <div class="weekdays"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
-<div class="calendar">
-<span class="day empty"></span><span class="day empty"></span><span class="day empty"></span><span class="day empty"></span><span class="day empty"></span><span class="day empty"></span><span class="day">1</span>
-<span class="day">2</span><span class="day">3</span><span class="day">4</span><label for="date-05" class="day available d05">5</label><label for="date-06" class="day available d06">6</label><label for="date-07" class="day available d07">7</label><label for="date-08" class="day available d08">8</label>
-<label for="date-09" class="day available d09">9</label><label for="date-10" class="day available d10">10</label><label for="date-11" class="day available d11">11</label><label for="date-12" class="day available d12">12</label><label for="date-13" class="day available d13">13</label><label for="date-14" class="day available d14">14</label><label for="date-15" class="day available d15">15</label>
-<span class="day">16</span><span class="day">17</span><span class="day">18</span><span class="day">19</span><span class="day">20</span><span class="day">21</span><span class="day">22</span>
-<span class="day">23</span><span class="day">24</span><span class="day">25</span><span class="day">26</span><span class="day">27</span><span class="day">28</span><span class="day">29</span>
-<span class="day">30</span><span class="day empty"></span><span class="day empty"></span><span class="day empty"></span><span class="day empty"></span><span class="day empty"></span><span class="day empty"></span>
+<div class="calendar" id="md-calendar"></div>
+<div class="date-picked"><strong>Selected:</strong> <span id="md-date-picked">Choose a date above</span></div>
+<button type="button" id="md-date-next" class="continue hidden">Continue to times →</button>
 </div>
-<div class="date-picked"><strong>Selected:</strong> <span class="date-name-default">Choose a date above</span></div>
-<div class="date-picked sel-date" id="sel05">Thursday 5 November 2026</div>
-<div class="date-picked sel-date" id="sel06">Friday 6 November 2026</div>
-<div class="date-picked sel-date" id="sel07">Saturday 7 November 2026</div>
-<div class="date-picked sel-date" id="sel08">Sunday 8 November 2026</div>
-<div class="date-picked sel-date" id="sel09">Monday 9 November 2026</div>
-<div class="date-picked sel-date" id="sel10">Tuesday 10 November 2026</div>
-<div class="date-picked sel-date" id="sel11">Wednesday 11 November 2026</div>
-<div class="date-picked sel-date" id="sel12">Thursday 12 November 2026</div>
-<div class="date-picked sel-date" id="sel13">Friday 13 November 2026</div>
-<div class="date-picked sel-date" id="sel14">Saturday 14 November 2026</div>
-<div class="date-picked sel-date" id="sel15">Sunday 15 November 2026</div>
-<label for="md-step-time" class="continue date-next">Continue to times →</label>
+<div id="md-no-dates" class="hidden"><h2>No dates open right now</h2><p class="small">New dates are coming soon. Check back later!</p></div>
 </section>
 
-<section class="screen time-screen">
-<label for="md-step-date" class="back">← Back</label>
+<section class="screen time-screen" data-screen="time">
+<button type="button" class="back" data-go="date">← Back</button>
 <h2>Pick a time</h2><p class="small">Choose one of the available times.</p>
-<div class="time-date-group time-date-05"><div class="date-picked"><strong>Thursday 5 November 2026</strong></div><div class="time-grid"><label class="time-choice" for="chosen-05-18">18:00</label><label class="time-choice" for="chosen-05-19">19:00</label><label class="time-choice" for="chosen-05-20">20:00</label><label class="time-choice" for="chosen-05-21">21:00</label></div></div>
-<div class="time-date-group time-date-06"><div class="date-picked"><strong>Friday 6 November 2026</strong></div><div class="time-grid"><label class="time-choice" for="chosen-06-18">18:00</label><label class="time-choice" for="chosen-06-19">19:00</label><label class="time-choice" for="chosen-06-20">20:00</label><label class="time-choice" for="chosen-06-21">21:00</label></div></div>
-<div class="time-date-group time-date-07"><div class="date-picked"><strong>Saturday 7 November 2026</strong></div><div class="time-grid"><label class="time-choice" for="chosen-07-18">18:00</label><label class="time-choice" for="chosen-07-19">19:00</label><label class="time-choice" for="chosen-07-20">20:00</label><label class="time-choice" for="chosen-07-21">21:00</label></div></div>
-<div class="time-date-group time-date-08"><div class="date-picked"><strong>Sunday 8 November 2026</strong></div><div class="time-grid"><label class="time-choice" for="chosen-08-18">18:00</label><label class="time-choice" for="chosen-08-19">19:00</label><label class="time-choice" for="chosen-08-20">20:00</label><label class="time-choice" for="chosen-08-21">21:00</label></div></div>
-<div class="time-date-group time-date-09"><div class="date-picked"><strong>Monday 9 November 2026</strong></div><div class="time-grid"><label class="time-choice" for="chosen-09-18">18:00</label><label class="time-choice" for="chosen-09-19">19:00</label><label class="time-choice" for="chosen-09-20">20:00</label><label class="time-choice" for="chosen-09-21">21:00</label></div></div>
-<div class="time-date-group time-date-10"><div class="date-picked"><strong>Tuesday 10 November 2026</strong></div><div class="time-grid"><label class="time-choice" for="chosen-10-18">18:00</label><label class="time-choice" for="chosen-10-19">19:00</label><label class="time-choice" for="chosen-10-20">20:00</label><label class="time-choice" for="chosen-10-21">21:00</label></div></div>
-<div class="time-date-group time-date-11"><div class="date-picked"><strong>Wednesday 11 November 2026</strong></div><div class="time-grid"><label class="time-choice" for="chosen-11-18">18:00</label><label class="time-choice" for="chosen-11-19">19:00</label><label class="time-choice" for="chosen-11-20">20:00</label><label class="time-choice" for="chosen-11-21">21:00</label></div></div>
-<div class="time-date-group time-date-12"><div class="date-picked"><strong>Thursday 12 November 2026</strong></div><div class="time-grid"><label class="time-choice" for="chosen-12-18">18:00</label><label class="time-choice" for="chosen-12-19">19:00</label><label class="time-choice" for="chosen-12-20">20:00</label><label class="time-choice" for="chosen-12-21">21:00</label></div></div>
-<div class="time-date-group time-date-13"><div class="date-picked"><strong>Friday 13 November 2026</strong></div><div class="time-grid"><label class="time-choice" for="chosen-13-18">18:00</label><label class="time-choice" for="chosen-13-19">19:00</label><label class="time-choice" for="chosen-13-20">20:00</label><label class="time-choice" for="chosen-13-21">21:00</label></div></div>
-<div class="time-date-group time-date-14"><div class="date-picked"><strong>Saturday 14 November 2026</strong></div><div class="time-grid"><label class="time-choice" for="chosen-14-18">18:00</label><label class="time-choice" for="chosen-14-19">19:00</label><label class="time-choice" for="chosen-14-20">20:00</label><label class="time-choice" for="chosen-14-21">21:00</label></div></div>
-<div class="time-date-group time-date-15"><div class="date-picked"><strong>Sunday 15 November 2026</strong></div><div class="time-grid"><label class="time-choice" for="chosen-15-18">18:00</label><label class="time-choice" for="chosen-15-19">19:00</label><label class="time-choice" for="chosen-15-20">20:00</label><label class="time-choice" for="chosen-15-21">21:00</label></div></div>
-<label for="md-step-confirm" class="continue time-next">Continue to confirmation →</label>
+<div class="date-picked"><strong id="md-time-date"></strong></div>
+<div class="time-grid" id="md-times"></div>
+<button type="button" id="md-time-next" class="continue hidden">Continue to confirmation →</button>
 </section>
 
-<section class="screen confirm-screen">
-<label for="md-step-time" class="back">← Back</label>
+<section class="screen confirm-screen" data-screen="confirm">
+<button type="button" class="back" data-go="time">← Back</button>
 <h2>Make it official 💕</h2><p class="small">Check the details, then pay what you like through Tikkie.</p>
-<div class="confirm-summary summary-default"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Choose a date and time</strong></div></div></div>
-<div class="confirm-summary summary-05-18"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Thursday 5 November 2026</strong></div><div class="row"><span>Time</span><strong>18:00</strong></div></div></div>
-<div class="confirm-summary summary-05-19"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Thursday 5 November 2026</strong></div><div class="row"><span>Time</span><strong>19:00</strong></div></div></div>
-<div class="confirm-summary summary-05-20"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Thursday 5 November 2026</strong></div><div class="row"><span>Time</span><strong>20:00</strong></div></div></div>
-<div class="confirm-summary summary-05-21"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Thursday 5 November 2026</strong></div><div class="row"><span>Time</span><strong>21:00</strong></div></div></div>
-<div class="confirm-summary summary-06-18"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Friday 6 November 2026</strong></div><div class="row"><span>Time</span><strong>18:00</strong></div></div></div>
-<div class="confirm-summary summary-06-19"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Friday 6 November 2026</strong></div><div class="row"><span>Time</span><strong>19:00</strong></div></div></div>
-<div class="confirm-summary summary-06-20"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Friday 6 November 2026</strong></div><div class="row"><span>Time</span><strong>20:00</strong></div></div></div>
-<div class="confirm-summary summary-06-21"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Friday 6 November 2026</strong></div><div class="row"><span>Time</span><strong>21:00</strong></div></div></div>
-<div class="confirm-summary summary-07-18"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Saturday 7 November 2026</strong></div><div class="row"><span>Time</span><strong>18:00</strong></div></div></div>
-<div class="confirm-summary summary-07-19"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Saturday 7 November 2026</strong></div><div class="row"><span>Time</span><strong>19:00</strong></div></div></div>
-<div class="confirm-summary summary-07-20"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Saturday 7 November 2026</strong></div><div class="row"><span>Time</span><strong>20:00</strong></div></div></div>
-<div class="confirm-summary summary-07-21"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Saturday 7 November 2026</strong></div><div class="row"><span>Time</span><strong>21:00</strong></div></div></div>
-<div class="confirm-summary summary-08-18"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Sunday 8 November 2026</strong></div><div class="row"><span>Time</span><strong>18:00</strong></div></div></div>
-<div class="confirm-summary summary-08-19"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Sunday 8 November 2026</strong></div><div class="row"><span>Time</span><strong>19:00</strong></div></div></div>
-<div class="confirm-summary summary-08-20"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Sunday 8 November 2026</strong></div><div class="row"><span>Time</span><strong>20:00</strong></div></div></div>
-<div class="confirm-summary summary-08-21"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Sunday 8 November 2026</strong></div><div class="row"><span>Time</span><strong>21:00</strong></div></div></div>
-<div class="confirm-summary summary-09-18"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Monday 9 November 2026</strong></div><div class="row"><span>Time</span><strong>18:00</strong></div></div></div>
-<div class="confirm-summary summary-09-19"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Monday 9 November 2026</strong></div><div class="row"><span>Time</span><strong>19:00</strong></div></div></div>
-<div class="confirm-summary summary-09-20"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Monday 9 November 2026</strong></div><div class="row"><span>Time</span><strong>20:00</strong></div></div></div>
-<div class="confirm-summary summary-09-21"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Monday 9 November 2026</strong></div><div class="row"><span>Time</span><strong>21:00</strong></div></div></div>
-<div class="confirm-summary summary-10-18"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Tuesday 10 November 2026</strong></div><div class="row"><span>Time</span><strong>18:00</strong></div></div></div>
-<div class="confirm-summary summary-10-19"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Tuesday 10 November 2026</strong></div><div class="row"><span>Time</span><strong>19:00</strong></div></div></div>
-<div class="confirm-summary summary-10-20"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Tuesday 10 November 2026</strong></div><div class="row"><span>Time</span><strong>20:00</strong></div></div></div>
-<div class="confirm-summary summary-10-21"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Tuesday 10 November 2026</strong></div><div class="row"><span>Time</span><strong>21:00</strong></div></div></div>
-<div class="confirm-summary summary-11-18"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Wednesday 11 November 2026</strong></div><div class="row"><span>Time</span><strong>18:00</strong></div></div></div>
-<div class="confirm-summary summary-11-19"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Wednesday 11 November 2026</strong></div><div class="row"><span>Time</span><strong>19:00</strong></div></div></div>
-<div class="confirm-summary summary-11-20"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Wednesday 11 November 2026</strong></div><div class="row"><span>Time</span><strong>20:00</strong></div></div></div>
-<div class="confirm-summary summary-11-21"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Wednesday 11 November 2026</strong></div><div class="row"><span>Time</span><strong>21:00</strong></div></div></div>
-<div class="confirm-summary summary-12-18"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Thursday 12 November 2026</strong></div><div class="row"><span>Time</span><strong>18:00</strong></div></div></div>
-<div class="confirm-summary summary-12-19"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Thursday 12 November 2026</strong></div><div class="row"><span>Time</span><strong>19:00</strong></div></div></div>
-<div class="confirm-summary summary-12-20"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Thursday 12 November 2026</strong></div><div class="row"><span>Time</span><strong>20:00</strong></div></div></div>
-<div class="confirm-summary summary-12-21"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Thursday 12 November 2026</strong></div><div class="row"><span>Time</span><strong>21:00</strong></div></div></div>
-<div class="confirm-summary summary-13-18"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Friday 13 November 2026</strong></div><div class="row"><span>Time</span><strong>18:00</strong></div></div></div>
-<div class="confirm-summary summary-13-19"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Friday 13 November 2026</strong></div><div class="row"><span>Time</span><strong>19:00</strong></div></div></div>
-<div class="confirm-summary summary-13-20"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Friday 13 November 2026</strong></div><div class="row"><span>Time</span><strong>20:00</strong></div></div></div>
-<div class="confirm-summary summary-13-21"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Friday 13 November 2026</strong></div><div class="row"><span>Time</span><strong>21:00</strong></div></div></div>
-<div class="confirm-summary summary-14-18"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Saturday 14 November 2026</strong></div><div class="row"><span>Time</span><strong>18:00</strong></div></div></div>
-<div class="confirm-summary summary-14-19"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Saturday 14 November 2026</strong></div><div class="row"><span>Time</span><strong>19:00</strong></div></div></div>
-<div class="confirm-summary summary-14-20"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Saturday 14 November 2026</strong></div><div class="row"><span>Time</span><strong>20:00</strong></div></div></div>
-<div class="confirm-summary summary-14-21"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Saturday 14 November 2026</strong></div><div class="row"><span>Time</span><strong>21:00</strong></div></div></div>
-<div class="confirm-summary summary-15-18"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Sunday 15 November 2026</strong></div><div class="row"><span>Time</span><strong>18:00</strong></div></div></div>
-<div class="confirm-summary summary-15-19"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Sunday 15 November 2026</strong></div><div class="row"><span>Time</span><strong>19:00</strong></div></div></div>
-<div class="confirm-summary summary-15-20"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Sunday 15 November 2026</strong></div><div class="row"><span>Time</span><strong>20:00</strong></div></div></div>
-<div class="confirm-summary summary-15-21"><div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong>Sunday 15 November 2026</strong></div><div class="row"><span>Time</span><strong>21:00</strong></div></div></div>
-<a class="pay" href="https://tikkie.me/pay/qr5l7jtigr5njc53qovq" target="_blank" rel="noopener noreferrer">Pay via Tikkie →</a>
+<div class="selected-summary"><div class="row"><span>Name</span><strong class="md-name-display">—</strong></div><div class="row"><span>Date</span><strong class="md-date-display">—</strong></div><div class="row"><span>Time</span><strong class="md-time-display">—</strong></div></div>
+<a class="pay" id="md-pay" href="#" target="_blank" rel="noopener noreferrer">Pay via Tikkie →</a>
 <button type="button" id="md-paid-button" class="continue">I've paid, show confirmation →</button>
+<div class="error" id="md-error">Something went wrong sending your booking. Please try again, or message Menna directly.</div>
 </section>
 
-<section class="screen done-screen" style="text-align:center">
-<div class="heart">💕</div><h2>Date request sent!</h2><p class="small"><span id="done-greeting">Your</span> date request has been recorded. Please make sure the details below are correct.</p>
-<div class="selected-summary"><div class="row"><span>Name</span><strong class="guest-name-display">—</strong></div><div class="row"><span>Date</span><strong id="done-date">—</strong></div><div class="row"><span>Time</span><strong id="done-time">—</strong></div><div class="row"><span>Payment</span><strong>Tikkie</strong></div></div>
+<section class="screen done-screen" data-screen="done" style="text-align:center">
+<div class="heart">💕</div><h2>Date request sent!</h2><p class="small"><span id="md-done-greeting">Your</span> date request has been recorded. Please make sure the details below are correct.</p>
+<div class="selected-summary" style="text-align:left"><div class="row"><span>Name</span><strong class="md-name-display">—</strong></div><div class="row"><span>Date</span><strong class="md-date-display">—</strong></div><div class="row"><span>Time</span><strong class="md-time-display">—</strong></div><div class="row"><span>Payment</span><strong>Tikkie</strong></div></div>
 </section>
+
+</div>
 
 <script>
 (function () {
-  const nameInput = document.getElementById('guest-name');
-  const nameNext = document.getElementById('name-next');
-  const stepDate = document.getElementById('md-step-date');
-  const stepDone = document.getElementById('md-step-done');
-  const displays = document.querySelectorAll('.guest-name-display');
-  const doneGreeting = document.getElementById('done-greeting');
-  const doneDate = document.getElementById('done-date');
-  const doneTime = document.getElementById('done-time');
-
-  const dates = {
-    "05":"Thursday 5 November 2026",
-    "06":"Friday 6 November 2026",
-    "07":"Saturday 7 November 2026",
-    "08":"Sunday 8 November 2026",
-    "09":"Monday 9 November 2026",
-    "10":"Tuesday 10 November 2026",
-    "11":"Wednesday 11 November 2026",
-    "12":"Thursday 12 November 2026",
-    "13":"Friday 13 November 2026",
-    "14":"Saturday 14 November 2026",
-    "15":"Sunday 15 November 2026"
+  /* ============ EDIT THIS PART ============
+     One line per month you're free. The page always opens on the
+     first month that still has days left, so it moves on by itself.
+     Days that have already passed are hidden automatically. */
+  const CONFIG = {
+    email: 'bragheeth@gmail.com',
+    tikkie: 'https://tikkie.me/pay/qr5l7jtigr5njc53qovq',
+    times: ['18:00', '19:00', '20:00', '21:00'],
+    availability: [
+      { month: '2026-12', from: 11, to: 23 },
+      // { month: '2027-01', from: 8, to: 20 },
+    ]
   };
+  /* ======================================== */
 
-  nameNext.addEventListener('click', function () {
-    const name = nameInput.value.trim();
-    if (!name) {
-      nameInput.focus();
-      return;
-    }
-    displays.forEach(el => el.textContent = name);
-    doneGreeting.textContent = name + ', your';
-    stepDate.checked = true;
-  });
-
-  // Persist a paid booking in localStorage. On future visits to this page,
-  // that exact date/time is hidden until it is no longer available.
+  const app = document.getElementById('menna-date-app');
+  const $ = id => document.getElementById(id);
+  const WEEKDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const BOOKING_KEY = 'mennaPaidBooking';
-  let booking = null;
-  try { booking = JSON.parse(localStorage.getItem(BOOKING_KEY) || 'null'); } catch(e) {}
 
-  // Ignore bookings saved for an earlier set of dates (e.g. October).
-  if (booking && booking.slot && booking.date === dates[booking.slot.split('-')[0]]) {
-    const booked = document.getElementById('chosen-' + booking.slot);
-    if (booked) {
-      const label = document.querySelector('label[for="chosen-' + booking.slot + '"]');
-      if (label) {
-        label.textContent = 'Booked';
-        label.style.opacity = '.45';
-        label.style.cursor = 'not-allowed';
-        label.removeAttribute('for');
-        label.classList.add('booked-slot');
-      }
-      booked.disabled = true;
-    }
+  const pad = n => String(n).padStart(2, '0');
+  const keyOf = (y, m, d) => y + '-' + pad(m + 1) + '-' + pad(d);
+  const longDate = (y, m, d) => WEEKDAYS[new Date(y, m, d).getDay()] + ' ' + d + ' ' + MONTHS[m] + ' ' + y;
+
+  const now = new Date();
+  const todayKey = keyOf(now.getFullYear(), now.getMonth(), now.getDate());
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  const toMinutes = t => { const p = t.split(':'); return +p[0] * 60 + +p[1]; };
+
+  let booking = null;
+  try { booking = JSON.parse(localStorage.getItem(BOOKING_KEY) || 'null'); } catch (e) {}
+
+  function slotOpen(dateKey, time) {
+    if (dateKey < todayKey) return false;
+    if (dateKey === todayKey && toMinutes(time) <= nowMinutes) return false;
+    if (booking && booking.dateKey === dateKey && booking.time === time) return false;
+    return true;
   }
 
-  // Mark the selected slot as booked when "I've paid" is clicked.
-  document.addEventListener('click', function (e) {
-    if (!e.target.matches('#md-paid-button')) return;
+  // Build the list of months that still have at least one open slot.
+  const months = CONFIG.availability.map(function (entry) {
+    const parts = entry.month.split('-');
+    const y = +parts[0], m = +parts[1] - 1;
+    const lastDay = new Date(y, m + 1, 0).getDate();
+    const days = [];
+    for (let d = Math.max(1, entry.from); d <= Math.min(entry.to, lastDay); d++) {
+      const k = keyOf(y, m, d);
+      if (CONFIG.times.some(t => slotOpen(k, t))) days.push(d);
+    }
+    return { y: y, m: m, days: days, sort: entry.month };
+  }).filter(x => x.days.length).sort((a, b) => a.sort < b.sort ? -1 : 1);
 
-    const selected = document.querySelector('input[name="chosen"]:checked');
-    if (!selected || selected.disabled) return;
+  const state = { name: '', monthIdx: 0, y: null, m: null, d: null, dateKey: null, time: null };
 
-    const slot = selected.id.replace('chosen-', '');
-    const parts = slot.split('-');
-    const day = parts[0];
-    const hour = parts[1] + ':00';
+  function show(screen) {
+    app.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.dataset.screen === screen));
+  }
+  app.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
 
-    try {
-      localStorage.setItem(BOOKING_KEY, JSON.stringify({
-        slot: slot,
-        date: dates[day],
-        time: hour,
-        name: nameInput.value.trim(),
-        paid: true
-      }));
-    } catch(e) {}
+  // --- Name ---
+  const nameInput = $('md-name');
+  function submitName() {
+    const name = nameInput.value.trim();
+    if (!name) { nameInput.focus(); return; }
+    state.name = name;
+    app.querySelectorAll('.md-name-display').forEach(el => el.textContent = name);
+    $('md-done-greeting').textContent = name + ', your';
+    show('date');
+  }
+  $('md-name-next').addEventListener('click', submitName);
+  nameInput.addEventListener('keydown', e => { if (e.key === 'Enter') submitName(); });
 
-    doneDate.textContent = dates[day] || '—';
-    doneTime.textContent = hour;
-    stepDone.checked = true;
+  // --- Calendar ---
+  function renderCalendar() {
+    if (!months.length) {
+      $('md-calendar-wrap').classList.add('hidden');
+      $('md-no-dates').classList.remove('hidden');
+      return;
+    }
+    const mo = months[state.monthIdx];
+    $('md-month-title').textContent = MONTHS[mo.m] + ' ' + mo.y;
+    $('md-prev').disabled = state.monthIdx === 0;
+    $('md-next').disabled = state.monthIdx === months.length - 1;
+
+    const cal = $('md-calendar');
+    cal.innerHTML = '';
+    const offset = (new Date(mo.y, mo.m, 1).getDay() + 6) % 7; // Monday first
+    const lastDay = new Date(mo.y, mo.m + 1, 0).getDate();
+    for (let i = 0; i < offset; i++) cal.insertAdjacentHTML('beforeend', '<span class="day empty"></span>');
+    for (let d = 1; d <= lastDay; d++) {
+      if (mo.days.indexOf(d) !== -1) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'day available';
+        if (state.y === mo.y && state.m === mo.m && state.d === d) b.classList.add('selected');
+        b.textContent = d;
+        b.addEventListener('click', () => pickDate(mo.y, mo.m, d));
+        cal.appendChild(b);
+      } else {
+        cal.insertAdjacentHTML('beforeend', '<span class="day">' + d + '</span>');
+      }
+    }
+    const trailing = (7 - (offset + lastDay) % 7) % 7;
+    for (let i = 0; i < trailing; i++) cal.insertAdjacentHTML('beforeend', '<span class="day empty"></span>');
+  }
+  $('md-prev').addEventListener('click', () => { if (state.monthIdx > 0) { state.monthIdx--; renderCalendar(); } });
+  $('md-next').addEventListener('click', () => { if (state.monthIdx < months.length - 1) { state.monthIdx++; renderCalendar(); } });
+
+  function pickDate(y, m, d) {
+    const k = keyOf(y, m, d);
+    if (state.dateKey !== k) state.time = null;
+    state.y = y; state.m = m; state.d = d; state.dateKey = k;
+    $('md-date-picked').textContent = longDate(y, m, d);
+    $('md-date-next').classList.remove('hidden');
+    renderCalendar();
+  }
+  $('md-date-next').addEventListener('click', () => { renderTimes(); show('time'); });
+
+  // --- Times ---
+  function renderTimes() {
+    $('md-time-date').textContent = longDate(state.y, state.m, state.d);
+    const grid = $('md-times');
+    grid.innerHTML = '';
+    CONFIG.times.forEach(function (t) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'time-choice';
+      const open = slotOpen(state.dateKey, t);
+      const isBooked = booking && booking.dateKey === state.dateKey && booking.time === t;
+      b.textContent = isBooked ? 'Booked' : t;
+      if (!open) b.disabled = true;
+      if (state.time === t) b.classList.add('selected');
+      b.addEventListener('click', function () { state.time = t; renderTimes(); });
+      grid.appendChild(b);
+    });
+    $('md-time-next').classList.toggle('hidden', !state.time);
+  }
+  $('md-time-next').addEventListener('click', function () {
+    const dateText = longDate(state.y, state.m, state.d);
+    app.querySelectorAll('.md-date-display').forEach(el => el.textContent = dateText);
+    app.querySelectorAll('.md-time-display').forEach(el => el.textContent = state.time);
+    $('md-error').classList.remove('show');
+    show('confirm');
   });
+
+  // --- Payment + email ---
+  $('md-pay').href = CONFIG.tikkie;
+  const paidBtn = $('md-paid-button');
+  paidBtn.addEventListener('click', function () {
+    if (!state.name || !state.dateKey || !state.time) return;
+    const dateText = longDate(state.y, state.m, state.d);
+    paidBtn.disabled = true;
+    paidBtn.textContent = 'Sending…';
+    $('md-error').classList.remove('show');
+
+    fetch('https://formsubmit.co/ajax/' + CONFIG.email, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: '💌 New date booking: ' + state.name + ' – ' + dateText + ' at ' + state.time,
+        _template: 'table',
+        _captcha: 'false',
+        Name: state.name,
+        Date: dateText,
+        Time: state.time,
+        Payment: 'Tikkie (guest pressed "I\'ve paid")',
+        'Booked at': new Date().toLocaleString('en-GB')
+      })
+    })
+    .then(r => r.json())
+    .then(function (data) {
+      if (!(data && (data.success === true || data.success === 'true'))) throw new Error(data && data.message);
+      booking = { dateKey: state.dateKey, time: state.time, date: dateText, name: state.name, paid: true };
+      try { localStorage.setItem(BOOKING_KEY, JSON.stringify(booking)); } catch (e) {}
+      show('done');
+    })
+    .catch(function () {
+      $('md-error').classList.add('show');
+    })
+    .finally(function () {
+      paidBtn.disabled = false;
+      paidBtn.textContent = "I've paid, show confirmation →";
+    });
+  });
+
+  renderCalendar();
 })();
 </script>
-
-</div>
 </div>
